@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ساعة نُخبة الذكية Pro Ultra | نُخبة ستور</title>
+    <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-color: #e2e8f0;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-light: #eff6ff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+        }
+
+        html.dark {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+            --accent: #3b82f6;
+            --accent-hover: #60a5fa;
+            --accent-light: rgba(59, 130, 246, 0.15);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s, color 0.3s;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon-btn {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            font-size: 1.1rem;
+            transition: 0.2s;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            background-color: #ef4444;
+            color: white;
+            font-size: 0.72rem;
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb-bar {
+            padding: 20px 0;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .breadcrumb-bar a:hover {
+            color: var(--accent);
+        }
+
+        /* Product Main Section */
+        .product-detail-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 36px;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 48px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        /* Gallery */
+        .main-preview {
+            background: linear-gradient(135deg, var(--accent-light), var(--bg-primary));
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            height: 360px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            margin-bottom: 16px;
+            transition: 0.3s;
+        }
+
+        .thumbs-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .thumb-btn {
+            background-color: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-radius: 14px;
+            height: 75px;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .thumb-btn.active, .thumb-btn:hover {
+            border-color: var(--accent);
+            background-color: var(--accent-light);
+        }
+
+        /* Product Info */
+        .stock-badge {
+            display: inline-block;
+            background-color: #dcfce7;
+            color: #166534;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .product-info h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .rating-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .price-now {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .price-was {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            text-decoration: line-through;
+        }
+
+        .desc-text {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            font-size: 0.96rem;
+        }
+
+        /* Options */
+        .option-label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .color-btn {
+            padding: 8px 16px;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .color-btn.active {
+            border-color: var(--accent);
+            background-color: var(--accent-light);
+            color: var(--accent);
+        }
+
+        .color-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Quantity & Actions */
+        .purchase-row {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--bg-primary);
+        }
+
+        .qty-btn {
+            width: 42px;
+            height: 46px;
+            border: none;
+            background: none;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .qty-btn:hover {
+            background-color: var(--accent-light);
+            color: var(--accent);
+        }
+
+        .qty-val {
+            width: 44px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #ffffff;
+            padding: 13px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: 0.25s;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Tabs Section */
+        .tabs-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 28px 36px;
+            margin-bottom: 64px;
+        }
+
+        .tabs-header {
+            display: flex;
+            gap: 24px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 14px;
+            margin-bottom: 24px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding-bottom: 6px;
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--accent);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            right: 0;
+            left: 0;
+            height: 3px;
+            background-color: var(--accent);
+            border-radius: 3px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .specs-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.92rem;
+        }
+
+        .specs-table td:first-child {
+            font-weight: 700;
+            width: 35%;
+            color: var(--text-secondary);
+        }
+
+        /* Cart Drawer */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 200;
+            display: none;
+        }
+
+        .cart-overlay.open {
+            display: block;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 360px;
+            max-width: 90vw;
+            height: 100vh;
+            background-color: var(--bg-secondary);
+            z-index: 201;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cart-drawer.open {
+            transform: translateX(0);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 0;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            gap: 10px;
+        }
+
+        .cart-footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+        }
+
+        footer {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 36px 0 24px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: #10b981;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: 0.3s;
+            z-index: 300;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 860px) {
+            .product-detail-card {
+                grid-template-columns: 1fr;
+                padding: 24px;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <a href="index.html" class="logo">
+                <span>🛍️</span>
+                <span>نُخبة ستور</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">الرئيسية</a>
+                <a href="products.html">جميع المنتجات</a>
+                <a href="product-details.html" class="active">تفاصيل المنتج</a>
+                <a href="documentation.html">دليل الاستخدام</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="theme-toggle" title="تبديل الوضع الليلي">🌙</button>
+                <button class="icon-btn" id="open-cart" title="سلة المشتريات">
+                    🛒
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="breadcrumb-bar">
+            <a href="index.html">الرئيسية</a> / <a href="products.html">الساعات الذكية</a> / <span>ساعة نُخبة الذكية Pro Ultra</span>
+        </div>
+
+        <div class="product-detail-card">
+            <!-- معرض الصور -->
+            <div>
+                <div class="main-preview" id="main-preview">⌚</div>
+                <div class="thumbs-row">
+                    <button class="thumb-btn active" onclick="changePreview('⌚', this)">⌚</button>
+                    <button class="thumb-btn" onclick="changePreview('📱', this)">📱</button>
+                    <button class="thumb-btn" onclick="changePreview('🔋', this)">🔋</button>
+                    <button class="thumb-btn" onclick="changePreview('📦', this)">📦</button>
+                </div>
+            </div>
+
+            <!-- تفاصيل المنتج -->
+            <div class="product-info">
+                <span class="stock-badge">✓ متوفر في المخزون</span>
+                <h1>ساعة نُخبة الذكية Pro Ultra</h1>
+                <div class="rating-row">
+                    <span style="color: #f59e0b;">★★★★★</span>
+                    <span>(4.9 من 5 • 128 تقييم)</span>
+                </div>
+
+                <div class="price-row">
+                    <span class="price-now">2,450 ج.م</span>
+                    <span class="price-was">2,900 ج.م</span>
+                </div>
+
+                <p class="desc-text">
+                    ساعة ذكية متطورة تجمع بين التصميم الرياضي الأنيق والأداء القوي. مزودة بشاشة AMOLED فائقة الوضوح، مستشعرات دقيقة لقياس نبضات القلب ومستوى الأكسجين، مع دعم كامل لإشعارات اللغة العربية والمكالمات عبر البلوتوث.
+                </p>
+
+                <span class="option-label">اختر اللون: <strong id="selected-color" style="color: var(--accent);">أسود تيتانيوم</strong></span>
+                <div class="color-options">
+                    <button class="color-btn active" onclick="selectColor('أسود تيتانيوم', this)">
+                        <span class="color-dot" style="background: #1e293b;"></span> أسود
+                    </button>
+                    <button class="color-btn" onclick="selectColor('فضي لامع', this)">
+                        <span class="color-dot" style="background: #cbd5e1;"></span> فضي
+                    </button>
+                    <button class="color-btn" onclick="selectColor('برتقالي رياضي', this)">
+                        <span class="color-dot" style="background: #f97316;"></span> برتقالي
+                    </button>
+                </div>
+
+                <span class="option-label">الكمية:</span>
+                <div class="purchase-row">
+                    <div class="qty-control">
+                        <button class="qty-btn" onclick="updateQty(-1)">-</button>
+                        <span class="qty-val" id="qty-val">1</span>
+                        <button class="qty-btn" onclick="updateQty(1)">+</button>
+                    </div>
+                    <button class="btn-primary" onclick="addCurrentProduct()">🛒 أضف إلى سلة المشتريات</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- تبويبات الوصف والمواصفات والتقييمات -->
+        <div class="tabs-box">
+            <div class="tabs-header">
+                <button class="tab-btn active" onclick="switchTab('specs', this)">المواصفات الفنية</button>
+                <button class="tab-btn" onclick="switchTab('reviews', this)">آراء العملاء (3)</button>
+                <button class="tab-btn" onclick="switchTab('shipping', this)">الشحن والضمان</button>
+            </div>
+
+            <div id="tab-specs" class="tab-content active">
+                <table class="specs-table">
+                    <tr><td>حجم الشاشة</td><td>1.96 بوصة AMOLED بدقة 410×502 بكسل</td></tr>
+                    <tr><td>عمر البطارية</td><td>حتى 14 يوماً في الاستخدام العادي</td></tr>
+                    <tr><td>مقاومة الماء</td><td>معيار IP68 لمقاومة الماء والغبار</td></tr>
+                    <tr><td>التوافق</td><td>تعمل مع هواتف Android و iOS</td></tr>
+                    <tr><td>محتويات العلبة</td><td>الساعة + سوار سيليكون + شاحن مغناطيسي + دليل المستخدم</td></tr>
+                </table>
+            </div>
+
+            <div id="tab-reviews" class="tab-content">
+                <div style="space-y: 16px;">
+                    <div style="padding-bottom: 14px; border-bottom: 1px solid var(--border-color); margin-bottom: 14px;">
+                        <strong>أحمد محمود</strong> <span style="color: #f59e0b;">★★★★★</span>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">بطارية ممتازة جداً والشاشة واضحة تحت الشمس، والتوصيل كان سريع.</p>
+                    </div>
+                    <div style="padding-bottom: 14px; border-bottom: 1px solid var(--border-color); margin-bottom: 14px;">
+                        <strong>سارة علي</strong> <span style="color: #f59e0b;">★★★★★</span>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">جودة الخامات فخمة جداً مقارنة بالسعر، أنصح بها بشدة.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-shipping" class="tab-content">
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                    • يتم شحن الطلبات خلال 24 إلى 48 ساعة عمل لجميع محافظات مصر.<br>
+                    • ضمان استبدال فوري لمدة 14 يوماً ضد عيوب الصناعة، وضمان صيانة لمدة عام كامل.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            © 2026 نُخبة ستور (Nokhba Store). جميع الحقوق محفوظة.
+        </div>
+    </footer>
+
+    <!-- سلة المشتريات -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>🛒 سلة المشتريات</h3>
+            <button class="icon-btn" id="close-cart">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <p style="text-align: center; color: var(--text-secondary); margin-top: 40px;">السلة فارغة حالياً</p>
+        </div>
+        <div class="cart-footer">
+            <div style="display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 14px;">
+                <span>الإجمالي:</span>
+                <span id="cart-total">0 ج.م</span>
+            </div>
+            <button class="btn-primary" style="width: 100%;" onclick="checkout()">إتمام الطلب</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">✅ تم إضافة المنتج إلى السلة بنجاح!</div>
+
+    <script>
+        let qty = 1;
+        let selectedColor = 'أسود تيتانيوم';
+        let cart = [];
+
+        function changePreview(icon, btn) {
+            document.getElementById('main-preview').textContent = icon;
+            document.querySelectorAll('.thumb-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function selectColor(colorName, btn) {
+            selectedColor = colorName;
+            document.getElementById('selected-color').textContent = colorName;
+            document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function updateQty(change) {
+            qty = Math.max(1, qty + change);
+            document.getElementById('qty-val').textContent = qty;
+        }
+
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('tab-' + tabId).classList.add('active');
+        }
+
+        // الوضع الليلي
+        const themeBtn = document.getElementById('theme-toggle');
+        const htmlEl = document.documentElement;
+        themeBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            themeBtn.textContent = htmlEl.classList.contains('dark') ? '☀️' : '🌙';
+        });
+
+        // سلة المشتريات
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartCountEl = document.getElementById('cart-count');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const cartTotalEl = document.getElementById('cart-total');
+        const toastEl = document.getElementById('toast');
+
+        document.getElementById('open-cart').addEventListener('click', () => {
+            cartDrawer.classList.add('open');
+            cartOverlay.classList.add('open');
+        });
+
+        function closeCartDrawer() {
+            cartDrawer.classList.remove('open');
+            cartOverlay.classList.remove('open');
+        }
+
+        document.getElementById('close-cart').addEventListener('click', closeCartDrawer);
+        cartOverlay.addEventListener('click', closeCartDrawer);
+
+        function addCurrentProduct() {
+            const fullName = `ساعة نُخبة الذكية Pro Ultra (${selectedColor})`;
+            const price = 2450;
+            const existing = cart.find(item => item.name === fullName);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({ name: fullName, price, qty });
+            }
+            updateCartUI();
+            toastEl.classList.add('show');
+            setTimeout(() => toastEl.classList.remove('show'), 2500);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            cartCountEl.textContent = totalQty;
+            cartTotalEl.textContent = totalPrice.toLocaleString() + ' ج.م';
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="text-align: center; color: var(--text-secondary); margin-top: 40px;">السلة فارغة حالياً</p>';
+                return;
+            }
+
+            cartItemsContainer.innerHTML = cart.map((item, idx) => `
+                <div class="cart-item">
+                    <div>
+                        <div style="font-weight: 700; font-size: 0.9rem;">${item.name}</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">${item.price.toLocaleString()} ج.م × ${item.qty}</div>
+                    </div>
+                    <button onclick="removeFromCart(${idx})" style="background: none; border: none; color: #ef4444; cursor: pointer; font-weight: bold;">حذف</button>
+                </div>
+            `).join('');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('سلة المشتريات فارغة!');
+                return;
+            }
+            alert('شكراً لطلبك من نُخبة ستور! تم استلام طلبك بنجاح.');
+            cart = [];
+            updateCartUI();
+            closeCartDrawer();
+        }
+    </script>
+</body>
+</html>

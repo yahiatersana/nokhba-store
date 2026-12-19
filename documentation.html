@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>توثيق القالب (Documentation) | قالب نُخبة ستور</title>
+    <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-color: #e2e8f0;
+            --accent: #2563eb;
+            --accent-light: #eff6ff;
+            --code-bg: #1e293b;
+            --code-text: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 270px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: var(--bg-secondary);
+            border-left: 1px solid var(--border-color);
+            padding: 28px 20px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .brand {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .version {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 10px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: 0.2s;
+        }
+
+        .nav-menu a:hover {
+            background-color: var(--accent-light);
+            color: var(--accent);
+        }
+
+        /* Content */
+        .content {
+            padding: 48px 56px;
+            max-width: 920px;
+        }
+
+        section {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 32px;
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+            font-size: 0.96rem;
+        }
+
+        ul {
+            padding-right: 22px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 16px 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 0.88rem;
+            direction: ltr;
+            text-align: left;
+            margin: 14px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--accent-light);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 12px;
+            background-color: var(--accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 820px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                position: static;
+                height: auto;
+                border-left: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+            .content {
+                padding: 24px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="layout">
+        <!-- القائمة الجانبية -->
+        <aside class="sidebar">
+            <div class="brand">🛍️ نُخبة ستور</div>
+            <div class="version">دليل التوثيق والاستخدام • الإصدار 1.0</div>
+            <ul class="nav-menu">
+                <li><a href="#intro">1. مقدمة عن القالب</a></li>
+                <li><a href="#structure">2. هيكل الملفات</a></li>
+                <li><a href="#colors">3. تعديل الألوان والوضع الليلي</a></li>
+                <li><a href="#products">4. إضافة وتعديل المنتجات</a></li>
+                <li><a href="#credits">5. المميزات والمصادر</a></li>
+            </ul>
+            <a href="index.html" class="back-btn">← العودة لمعاينة المتجر</a>
+        </aside>
+
+        <!-- محتوى التوثيق -->
+        <main class="content">
+            <section id="intro">
+                <span class="badge">توثيق رسمي</span>
+                <h1>دليل استخدام وتخصيص قالب "نُخبة ستور"</h1>
+                <p>شكراً لاختيارك قالب <strong>نُخبة ستور (Nokhba Store)</strong>. تم تصميم وتطوير هذا القالب بعناية ليكون واجهة متجر إلكتروني عصرية باللغة العربية (RTL) متجاوبة مع جميع مقاسات الشاشات وسهلة التعديل دون الحاجة لأي مكتبات خارجية معقدة.</p>
+            </section>
+
+            <section id="structure">
+                <h2>2. هيكل الملفات (Files Structure)</h2>
+                <p>يتكون القالب من 4 ملفات HTML مستقلة ومنظمة، كل ملف يحتوي على أكواد التنسيق (CSS) والبرمجة التفاعلية (JavaScript) الخاصة به لسهولة النقل والتعديل:</p>
+                <pre>Nokhba-Store-Template/
+├── index.html            # الصفحة الرئيسية (الواجهة، الأقسام، الأكثر مبيعاً، العروض)
+├── products.html         # صفحة المتجر (البحث الفوري، الفلترة حسب القسم والسعر)
+├── product-details.html  # صفحة تفاصيل المنتج (معرض الصور، الألوان، الكمية، التبويبات)
+└── documentation.html    # ملف الشرح والتوثيق الحالي</pre>
+            </section>
+
+            <section id="colors">
+                <h2>3. تعديل الألوان الأساسية (Customization)</h2>
+                <p>يعتمد القالب على متغيرات CSS حديثة في أعلى كل ملف داخل وسم <code>:root</code>، مما يتيح لك تغيير ألوان المتجر بالكامل في ثوانٍ معدودة:</p>
+                <pre>:root {
+    --bg-primary: #f8fafc;      /* لون الخلفية الأساسي */
+    --bg-secondary: #ffffff;    /* لون القوائم والبطاقات */
+    --text-primary: #0f172a;    /* لون النصوص الرئيسي */
+    --accent: #2563eb;          /* اللون الأساسي للمتجر (الأزرار والروابط) */
+    --accent-hover: #1d4ed8;    /* لون الأزرار عند التمرير */
+}</pre>
+                <p>كما يدعم القالب <strong>الوضع الليلي (Dark Mode)</strong> تلقائياً عبر متغيرات <code>html.dark</code> الموجودة أسفلها مباشرة.</p>
+            </section>
+
+            <section id="products">
+                <h2>4. إضافة وتعديل المنتجات</h2>
+                <p>في صفحة <strong>جميع المنتجات (<code>products.html</code>)</strong>، يتم عرض المنتجات ديناميكياً من مصفوفة JavaScript باسم <code>productsData</code> لتسهيل الفلترة والبحث. لإضافة منتج جديد، أضف عنصراً جديداً داخل المصفوفة بنفس الصيغة:</p>
+                <pre>{
+    id: 9,
+    name: "اسم المنتج الجديد",
+    category: "watches", // الأقسام: watches, audio, power, accessories
+    catLabel: "ساعات ذكية",
+    price: 1500,
+    oldPrice: 1800,
+    icon: "⌚",
+    rating: "★★★★★ (5.0)",
+    badge: "جديد"
+}</pre>
+            </section>
+
+            <section id="credits">
+                <h2>5. المميزات والمصادر المستخدمة</h2>
+                <ul>
+                    <li><strong>التوافق الكامل (RTL & Responsive):</strong> مصمم خصيصاً للغة العربية ويعمل بسلاسة على الهواتف الذكية والأجهزة اللوحية وشاشات الكمبيوتر.</li>
+                    <li><strong>سلة مشتريات تفاعلية (Interactive Cart):</strong> إمكانية إضافة المنتجات وحذفها وحساب الإجمالي الفوري في جميع الصفحات.</li>
+                    <li><strong>بدون اعتماديات خارجية:</strong> لا يتطلب القالب أي اتصال بخوادم خارجية للخطوط أو الأيقونات، مما يضمن سرعة تحميل فائقة وحرية كاملة في الاستخدام التجاري.</li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
